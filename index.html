@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The academic curriculum vitae of Xiangyue Wu, an undergraduate in artificial intelligence.">
+  <title>Xiangyue Wu | Curriculum Vitae</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff;
+      --canvas: #f1f5f7;
+      --ink: #152938;
+      --muted: #465b68;
+      --accent: #135963;
+      --line: #d7e3e7;
+      font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: .13em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .skip { position: absolute; top: .5rem; left: .5rem; transform: translateY(-150%); background: var(--paper); padding: .6rem 1rem; z-index: 2; }
+    .skip:focus { transform: none; }
+    .cv { width: min(100% - 3rem, 68rem); margin: 2.5rem auto; background: var(--paper); border: 1px solid var(--line); border-top: .28rem solid var(--accent); }
+    header, .layout { padding-inline: clamp(1.4rem, 5vw, 4rem); }
+    header { padding-block: clamp(2rem, 6vw, 4rem) 2rem; border-bottom: 1px solid var(--line); }
+    .label { margin: 0; color: var(--accent); font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { margin: .35rem 0 .6rem; font-size: clamp(2.7rem, 8vw, 5.2rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
+    .affiliation { color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.13rem); margin: 0; }
+    .contact { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; margin: 1.15rem 0 0; font-size: .96rem; }
+    .layout { display: grid; grid-template-columns: minmax(9rem, .8fr) minmax(0, 3.2fr); gap: clamp(1.5rem, 5vw, 3.5rem); padding-block: 2.2rem 3.4rem; }
+    nav { align-self: start; }
+    .nav-label { margin: 0 0 .65rem; font-weight: 700; font-size: .88rem; color: var(--muted); }
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav li + li { margin-top: .38rem; }
+    nav a { color: var(--accent); font-size: .92rem; text-decoration-color: transparent; }
+    nav a:hover, nav a:focus-visible { text-decoration-color: currentColor; }
+    main { min-width: 0; }
+    section + section { margin-top: 2.65rem; }
+    h2 { margin: 0 0 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; }
+    h3 { margin: 0; font-size: 1.07rem; line-height: 1.45; }
+    .entry + .entry { margin-top: 1.45rem; }
+    .entry-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .25rem .9rem; }
+    .date { font-variant-numeric: tabular-nums; font-size: .88rem; color: var(--muted); white-space: nowrap; }
+    .role { color: var(--muted); margin: .24rem 0 .5rem; }
+    .details { margin: .5rem 0 0; padding-left: 1.15rem; }
+    .details li + li { margin-top: .35rem; }
+    .details li::marker { color: var(--accent); }
+    .project-link { margin: .5rem 0 0; font-size: .93rem; }
+    .honors { margin: 0; padding: 0; list-style: none; }
+    .honors li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .25rem 1rem; padding-block: .48rem; border-bottom: 1px solid var(--line); }
+    .honors li:first-child { padding-top: 0; }
+    .honors li:last-child { border: 0; padding-bottom: 0; }
+    .skills { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr); gap: .45rem 1rem; margin: 0; }
+    .skills dt { font-weight: 650; }
+    .skills dd { margin: 0; }
+    @media (max-width: 46rem) {
+      .cv { width: 100%; margin: 0; border-inline: 0; }
+      .layout { grid-template-columns: 1fr; gap: 1.7rem; padding-top: 1.3rem; }
+      nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+      nav li + li { margin-top: 0; }
+    }
+    @media (max-width: 35rem) {
+      .entry-heading { grid-template-columns: 1fr; }
+      .honors li { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr; gap: .12rem; }
+      .skills dd + dt { margin-top: .5rem; }
+    }
+    @media print {
+      :root { background: white; font-size: 10pt; }
+      .cv { margin: 0; width: 100%; border: 0; }
+      header { padding: 0 0 1rem; }
+      h1 { font-size: 31pt; }
+      nav, .skip { display: none; }
+      .layout { display: block; padding: 1rem 0 0; }
+      section + section { margin-top: 1.5rem; }
+      h2 { break-after: avoid; }
+      .entry, .honors li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to CV</a>
+  <div class="cv">
+    <header>
+      <p class="label">Curriculum vitae</p>
+      <h1>Xiangyue Wu</h1>
+      <p class="affiliation">Artificial Intelligence undergraduate · Suzhou University of Science and Technology</p>
+      <p class="contact">
+        <a href="mailto:wu.xiangyue@post.usts.edu.cn">wu.xiangyue@post.usts.edu.cn</a>
+        <a href="https://github.com/Xiangyue-Wu">GitHub</a>
+      </p>
+    </header>
+    <div class="layout">
+      <nav aria-label="CV sections">
+        <p class="nav-label">On this page</p>
+        <ul>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#interests">Research interests</a></li>
+          <li><a href="#research">Research experience</a></li>
+          <li><a href="#projects">Selected projects</a></li>
+          <li><a href="#honors">Honors and awards</a></li>
+          <li><a href="#service">Leadership and service</a></li>
+          <li><a href="#activities">Academic activities</a></li>
+          <li><a href="#skills">Technical skills</a></li>
+        </ul>
+      </nav>
+      <main id="content">
+        <section id="education">
+          <h2>Education</h2>
+          <article class="entry">
+            <div class="entry-heading">
+              <h3>Suzhou University of Science and Technology</h3>
+              <span class="date">Sep 2023 – Expected Jun 2027</span>
+            </div>
+            <p class="role">B.Eng. in Artificial Intelligence · Suzhou, China</p>
+            <ul class="details">
+              <li><strong>Class rank:</strong> 2 of 78 (top 2.6%).</li>
+              <li><strong>GPA:</strong> 3.76/5.00. <strong>Weighted average:</strong> 87.62/100.</li>
+              <li><strong>Relevant coursework:</strong> Pattern Recognition, Reinforcement Learning, and Machine Learning.</li>
+            </ul>
+          </article>
+        </section>
+        <section id="interests">
+          <h2>Research Interests</h2>
+          <ul class="details">
+            <li><strong>Embodied AI:</strong> World models, vision-language-action (VLA) models, and robot policy learning.</li>
+            <li><strong>Robust visual learning:</strong> Semi-supervised learning, open-set recognition, and generalization in open environments.</li>
+            <li><strong>Human-centered AI:</strong> Assistive robotics and human–robot interaction for elderly care.</li>
+          </ul>
+        </section>
+        <section id="research">
+          <h2>Research Experience</h2>
+          <article class="entry">
+            <div class="entry-heading"><h3>Open-Set-Enhanced Semi-Supervised Object Detection in UAV Imagery</h3><span class="date">Mar 2026 – Present</span></div>
+            <p class="role">Undergraduate Research Project</p>
+            <ul class="details">
+              <li>Investigated whether selectively using high-confidence samples from unknown classes could improve known-class classification.</li>
+              <li>Studied Joint Classifier Confidence Filtering (JCCF), which combines three complementary classifiers to filter regions of interest in a teacher–student framework.</li>
+              <li>Participated in comparative and ablation experiments and independently drafted the research manuscript.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div class="entry-heading"><h3>Multimodal Visual–Event–Inertial Fusion for Perception</h3><span class="date">Jul – Aug 2026</span></div>
+            <p class="role">Research Intern · Suzhou Institute of Nano-Tech and Nano-Bionics, Chinese Academy of Sciences</p>
+            <ul class="details">
+              <li>Reviewed lightweight visual–event–IMU fusion methods, focusing on complementary modalities, key modules, and data flows.</li>
+              <li>Designed a three-branch architecture for event–IMU pose estimation, RGB–event feature tracking, and 2D motion recovery. Proposed triangle-based geometry for 2D motion estimation and IMU preintegration to assist 3D pose estimation.</li>
+              <li>Produced architecture diagrams and refined the technical report <em>Lightweight Visual–Event–IMU Fusion Model Design Proposal</em>.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div class="entry-heading"><h3>Multimodal Image Fusion and Generation</h3><span class="date">Nov 2025 – Mar 2026</span></div>
+            <p class="role">Undergraduate Research Exploration · Literature Review</p>
+            <ul class="details">
+              <li>Reviewed image fusion and generation methods guided by cross-modal semantic relationships.</li>
+              <li>Studied random dual-masking and self-supervised reconstruction for image generation without paired labeled data.</li>
+            </ul>
+          </article>
+        </section>
+        <section id="projects">
+          <h2>Selected Research and Technical Projects</h2>
+          <article class="entry">
+            <div class="entry-heading"><h3>Autonomous Navigation and Multi-Task Visual Perception for Smart Community Robots</h3><span class="date">Sep – Dec 2025</span></div>
+            <p class="role">Team Leader · 7th Global Campus Artificial Intelligence Algorithm Elite Competition (AIC), Algorithm Application Track</p>
+            <ul class="details">
+              <li>Coordinated work on autonomous navigation, multi-task visual recognition, and system integration for a smart community patrol challenge.</li>
+              <li>Was primarily responsible for localization and navigation using ROS, AMCL, and <code>move_base</code>, as well as YOLOv8-based traffic light recognition and response.</li>
+              <li>Diagnosed navigation failures and tuned parameters to improve stability. The team won National First Prize.</li>
+            </ul>
+            <p class="project-link"><a href="https://xiangyue-wu.github.io/video/">Watch the ROS simulation demo</a></p>
+          </article>
+          <article class="entry">
+            <div class="entry-heading"><h3>Reinforcement Learning and Sequential Decision-Making</h3><span class="date">Jan 2026</span></div>
+            <ul class="details">
+              <li>Modeled Jack’s Car Rental as a Markov decision process and implemented policy and value iteration to derive vehicle relocation policies.</li>
+              <li>Compared value iteration, SARSA, and Q-learning in Cliff Walking. Value iteration found a 13-step optimal path after 14 iterations.</li>
+            </ul>
+            <p class="project-link"><a href="https://github.com/Xiangyue-Wu/daily-practice/tree/main/06-reinforcement-learning">Reinforcement learning code on GitHub</a></p>
+          </article>
+          <article class="entry">
+            <div class="entry-heading"><h3>3D Skeleton-Based Hand Gesture Recognition and Temporal Modeling</h3><span class="date">Dec 2025</span></div>
+            <ul class="details">
+              <li>Built an LSTM baseline, reproduced Res-TCN, and designed a Transformer with velocity features and attention pooling on the FPHA dataset.</li>
+              <li>Applied wrist normalization, Mixup, and augmentation. The best Transformer validation accuracy was 86.96%.</li>
+            </ul>
+            <p class="project-link"><a href="https://github.com/Xiangyue-Wu/daily-practice/tree/main/03-deep-learning/skeleton-based-action-recognition">Hand gesture recognition code on GitHub</a></p>
+          </article>
+        </section>
+        <section id="honors">
+          <h2>Honors and Awards</h2>
+          <ul class="honors">
+            <li><span><strong>National First Prize</strong> · 7th Global Campus Artificial Intelligence Algorithm Elite Competition (AIC), Algorithm Application Track – Smart Community</span><span class="date">2025</span></li>
+            <li><span><strong>National Third Prize</strong> · 6th Global Campus Artificial Intelligence Algorithm Elite Competition (AIC)</span><span class="date">2024</span></li>
+            <li><span><strong>Provincial First Prize</strong> · Jiangsu Youth AI Competition (Innovation Challenge)</span><span class="date">2025</span></li>
+            <li><span><strong>Provincial First Prize</strong> · iCAN College Student Innovation and Entrepreneurship Competition, Jiangsu–Zhejiang Regional Qualifier</span><span class="date">2025</span></li>
+            <li><span><strong>Provincial First Prize</strong> · iCAN College Student Innovation and Entrepreneurship Competition, Jiangsu–Zhejiang Regional Qualifier</span><span class="date">2024</span></li>
+            <li><span><strong>Provincial Bronze Award</strong> · Huawei Cup, Jiangsu Collegiate Programming Contest (JSCPC)</span><span class="date">2024</span></li>
+            <li><span><strong>First-Class Comprehensive Scholarship</strong> · Suzhou University of Science and Technology</span><span class="date">2025–2026</span></li>
+            <li><span><strong>Second-Class Comprehensive Scholarship</strong> · Suzhou University of Science and Technology</span><span class="date">2024–2025</span></li>
+          </ul>
+        </section>
+        <section id="service">
+          <h2>Leadership and Academic Service</h2>
+          <article class="entry">
+            <div class="entry-heading"><h3>Laboratory Lead, Ant Workshop Lab</h3><span class="date">Sep 2024 – Sep 2025</span></div>
+            <p class="role">Coordinated faculty–student communication, competition registrations, exhibitions, laboratory presentations, and recruitment.</p>
+          </article>
+          <article class="entry">
+            <div class="entry-heading"><h3>Vice President, Computer Association</h3><span class="date">Sep 2024 – Sep 2025</span></div>
+            <p class="role">Suzhou University of Science and Technology</p>
+          </article>
+          <article class="entry">
+            <div class="entry-heading"><h3>Academic Representative, Class of 2023, Artificial Intelligence</h3><span class="date">Sep 2023 – Jul 2025</span></div>
+            <p class="role">Suzhou University of Science and Technology · Recognized as an Outstanding Student Leader</p>
+          </article>
+        </section>
+        <section id="activities">
+          <h2>Additional Academic Activities</h2>
+          <article class="entry">
+            <div class="entry-heading"><h3>Academic Visits in Artificial Intelligence and Robotics</h3><span class="date">Feb 2026</span></div>
+            <p class="role">The University of Hong Kong and University of Macau</p>
+          </article>
+        </section>
+        <section id="skills">
+          <h2>Technical Skills</h2>
+          <dl class="skills">
+            <dt>Programming</dt><dd>Python, SQL</dd>
+            <dt>Machine learning and computer vision</dt><dd>PyTorch, OpenCV, YOLOv8, semi-supervised learning, multimodal learning</dd>
+            <dt>Robotics</dt><dd>ROS, AMCL, <code>move_base</code>, robot localization, autonomous navigation</dd>
+            <dt>Development tools</dt><dd>Linux, Ubuntu, WSL, Git, Conda</dd>
+            <dt>Languages</dt><dd>Mandarin Chinese, English (IELTS 6.0, with a retake planned before early January 2027)</dd>
+          </dl>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
