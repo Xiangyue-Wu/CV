@@ -131,6 +131,18 @@
       h2 { break-after: avoid; }
       .entry, .honors li { break-inside: avoid; }
     }
+    @media screen {
+      .layout > nav a[aria-current="location"] {
+        background: #e3f0f2;
+        color: #104952;
+        text-decoration: none;
+        border-radius: .3rem;
+        box-shadow: inset 0 -2px currentColor;
+      }
+    }
+    @media screen and (width > 46rem) {
+      .layout > nav a[aria-current="location"] { box-shadow: inset 3px 0 currentColor; }
+    }
   </style>
 </head>
 <body>
@@ -303,5 +315,77 @@
       </main>
     </div>
   </div>
+  <script data-cv-scrollspy>
+    (() => {
+      const outline = document.querySelector('nav[aria-label="CV sections"]');
+      const list = outline.querySelector('ul');
+      const sections = Array.from(list.querySelectorAll('a[href^="#"]'), link => ({
+        link, section: document.getElementById(link.hash.slice(1))
+      })).filter(item => item.section);
+      const narrow = matchMedia('(max-width: 46rem)');
+      let active, frame = 0, anchorFrame = 0, pinned, pinY;
+
+      function mark(item) {
+        if (item === active) return;
+        if (active) active.link.removeAttribute('aria-current');
+        active = item;
+        if (!item) return;
+        item.link.setAttribute('aria-current', 'location');
+        const link = item.link.getBoundingClientRect();
+        if (narrow.matches) {
+          const track = list.getBoundingClientRect();
+          if (link.left < track.left || link.right > track.right) {
+            list.scrollLeft += link.left + link.width / 2 - track.left - track.width / 2;
+          }
+        } else if (outline.scrollHeight > outline.clientHeight) {
+          const track = outline.getBoundingClientRect();
+          if (link.top < track.top) outline.scrollTop += link.top - track.top - 8;
+          if (link.bottom > track.bottom) outline.scrollTop += link.bottom - track.bottom + 8;
+        }
+      }
+
+      function update() {
+        frame = 0;
+        if (pinned && Math.abs(scrollY - pinY) < 2) return;
+        pinned = null;
+        const readingLine = narrow.matches ? Math.max(80, outline.getBoundingClientRect().bottom + 24) : 96;
+        let item;
+        for (const candidate of sections) {
+          if (candidate.section.getBoundingClientRect().top > readingLine) break;
+          item = candidate;
+        }
+        const root = document.scrollingElement;
+        if (item && root.scrollHeight > root.clientHeight && root.scrollHeight - root.clientHeight - scrollY < 2) {
+          item = sections[sections.length - 1];
+        }
+        mark(item);
+      }
+
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(update);
+      }
+
+      function syncAnchor() {
+        if (anchorFrame) cancelAnimationFrame(anchorFrame);
+        anchorFrame = requestAnimationFrame(() => {
+          anchorFrame = 0;
+          pinned = sections.find(item => item.link.hash === location.hash);
+          pinY = scrollY;
+          if (pinned) mark(pinned);
+          else schedule();
+        });
+      }
+
+      outline.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (event.target.closest('a[href^="#"]')) syncAnchor();
+      });
+      addEventListener('scroll', schedule, { passive: true });
+      addEventListener('resize', () => { pinned = null; schedule(); });
+      addEventListener('hashchange', syncAnchor);
+      addEventListener('pageshow', syncAnchor);
+      syncAnchor();
+    })();
+  </script>
 </body>
 </html>
